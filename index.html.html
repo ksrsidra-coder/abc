@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sidra Kousar | Web Developer</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =========================
+           BASIC RESET
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9ff;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* =========================
+           COLORS
+        ========================== */
+
+        :root {
+            --primary: #6c63ff;
+            --secondary: #00bfa6;
+            --pink: #ff4f81;
+            --dark: #10152b;
+            --light: #f8f9ff;
+            --white: #ffffff;
+            --text: #626a7f;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        header {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.94);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            height: 75px;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #30374b;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 25px;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            min-height: 100vh;
+            padding: 130px 8% 70px;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 10% 20%, #ddd9ff 0, transparent 25%),
+                radial-gradient(circle at 90% 80%, #cffff6 0, transparent 25%),
+                linear-gradient(135deg, #f8f9ff, #eef0ff);
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .small-title {
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 6vw, 75px);
+            line-height: 1.1;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            color: #4e5670;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--text);
+            max-width: 600px;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), #8a5cff);
+            color: white;
+            box-shadow: 0 10px 25px rgba(108,99,255,0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(108,99,255,0.35);
+        }
+
+        .btn-outline {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: white;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Image */
+
+        .hero-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .image-circle {
+            width: 390px;
+            height: 390px;
+            margin: auto;
+            border-radius: 50%;
+            padding: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--pink), var(--secondary));
+            box-shadow: 0 25px 60px rgba(108,99,255,0.25);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .image-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 7px solid white;
+        }
+
+        @keyframes float {
+            0%,100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 14px 20px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            font-weight: 600;
+        }
+
+        .card-one {
+            left: 0;
+            top: 70px;
+            color: var(--primary);
+        }
+
+        .card-two {
+            right: 0;
+            bottom: 60px;
+            color: var(--pink);
+        }
+
+        /* =========================
+           SECTION
+        ========================== */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            color: var(--dark);
+            margin-top: 5px;
+        }
+
+        .section-title p {
+            color: var(--text);
+            max-width: 650px;
+            margin: 10px auto;
+        }
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        .about {
+            background: white;
+        }
+
+        .about-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-box {
+            background: linear-gradient(135deg, #6c63ff, #8c5cff);
+            padding: 45px;
+            border-radius: 30px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(108,99,255,0.25);
+        }
+
+        .about-box i {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        .about-box h3 {
+            font-size: 25px;
+        }
+
+        .about-text h3 {
+            font-size: 30px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .info-item {
+            background: #f4f3ff;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .info-item strong {
+            color: var(--dark);
+        }
+
+        /* =========================
+           SKILLS
+        ========================== */
+
+        .skills {
+            background: #f5f6ff;
+        }
+
+        .skills-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 35px rgba(108,99,255,0.15);
+        }
+
+        .skill-card i {
+            font-size: 35px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .skill-card h3 {
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        /* =========================
+           SERVICES
+        ========================== */
+
+        .services {
+            background: white;
+        }
+
+        .service-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            padding: 35px 25px;
+            background: #fafaff;
+            border-radius: 20px;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(108,99,255,0.12);
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: #eceaff;
+            color: var(--primary);
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* =========================
+           PROJECTS
+        ========================== */
+
+        .projects {
+            background: linear-gradient(135deg, #11152d, #202650);
+            color: white;
+        }
+
+        .projects .section-title h2 {
+            color: white;
+        }
+
+        .projects .section-title p {
+            color: #c9cde0;
+        }
+
+        .project-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-image {
+            height: 190px;
+            background: linear-gradient(135deg, #6c63ff, #00bfa6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            color: white;
+        }
+
+        .project-content {
+            padding: 22px;
+        }
+
+        .project-content h3 {
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .project-content p {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #eeeeff;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 3px;
+        }
+
+        /* =========================
+           EDUCATION
+        ========================== */
+
+        .education {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: auto;
+            border-left: 3px solid var(--primary);
+            padding-left: 35px;
+        }
+
+        .timeline-box {
+            background: #f7f7ff;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .timeline-box::before {
+            content: "";
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary);
+            position: absolute;
+            left: -44px;
+            top: 30px;
+        }
+
+        .timeline-box h3 {
+            color: var(--dark);
+        }
+
+        .timeline-box p {
+            color: var(--text);
+        }
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        .contact {
+            background: #f5f6ff;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 30px;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #6c63ff, #ff4f81);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            margin-bottom: 25px;
+        }
+
+        .contact-detail {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin: 18px 0;
+        }
+
+        .contact-detail i {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+        }
+
+        .contact-form h3 {
+            font-size: 25px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            height: 130px;
+            resize: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            background: #0d1022;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer .logo {
+            color: white;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        footer p {
+            color: #aaaec0;
+            font-size: 14px;
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #202541;
+            color: white;
+            margin: 0 5px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+                transition: 0.4s;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero-container,
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+
+            .skills-container {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .service-container,
+            .project-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .image-circle {
+                width: 320px;
+                height: 320px;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            section {
+                padding: 70px 5%;
+            }
+
+            .hero {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .skills-container,
+            .service-container,
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+
+            .image-circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            .info-list {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                SIDRA<span>.</span>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+            <div class="menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-container">
+
+            <div class="hero-text">
+
+                <div class="small-title">
+                    ✨ WELCOME TO MY PORTFOLIO
+                </div>
+
+                <h1>
+                    Hi, I'm <span>Sidra Kousar</span>
+                </h1>
+
+                <h2>
+                    Web Developer & Creative Designer
+                </h2>
+
+                <p>
+                    I create modern, responsive and attractive websites
+                    for businesses, educational institutes and personal brands.
+                    My goal is to turn ideas into beautiful digital experiences.
+                </p>
+
+                <div class="buttons">
+
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-laptop-code"></i>
+                        View My Work
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-image">
+
+                <div class="image-circle">
+
+                    <!-- Apni picture ka naam profile.jpg rakhna -->
+                    <img src="profile.jpg" alt="Sidra Kousar">
+
+                </div>
+
+                <div class="floating-card card-one">
+                    <i class="fas fa-code"></i>
+                    Web Developer
+                </div>
+
+                <div class="floating-card card-two">
+                    <i class="fas fa-palette"></i>
+                    Creative Designer
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section class="about" id="about">
+
+        <div class="section-title">
+
+            <span>ABOUT ME</span>
+
+            <h2>Who I Am</h2>
+
+            <p>
+                A passionate learner who loves creating websites and digital designs.
+            </p>
+
+        </div>
+
+
+        <div class="about-container">
+
+            <div class="about-box">
+
+                <i class="fas fa-laptop-code"></i>
+
+                <h3>Creative Web Developer</h3>
+
+                <p>
+                    Turning ideas into modern websites.
+                </p>
+
+            </div>
+
+
+            <div class="about-text">
+
+                <h3>Hello! I'm Sidra 👋</h3>
+
+                <p>
+                    I am <strong>Sidra Kousar</strong>, a passionate Web Developer
+                    and Creative Designer from Karachi, Pakistan.
+                </p>
+
+                <p>
+                    I enjoy designing and developing clean, modern and
+                    user-friendly websites. I am continuously learning new
+                    technologies and improving my development skills.
+                </p>
+
+                <p>
+                    My aim is to work with businesses and organizations
+                    that need a professional online presence.
+                </p>
+
+
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <strong>Name:</strong> Sidra Kousar
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Location:</strong> Karachi, Pakistan
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Email:</strong> ksrsidra@gmail.com
+                    </div>
+
+                    <div class="info-item">
+                        <strong>Profession:</strong> Web Developer
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SKILLS
+    ========================== -->
+
+    <section class="skills" id="skills">
+
+        <div class="section-title">
+
+            <span>MY SKILLS</span>
+
+            <h2>Technologies & Skills</h2>
+
+            <p>
+                Tools and technologies I have learned and work with.
+            </p>
+
+        </div>
+
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <i class="fab fa-html5"></i>
+                <h3>HTML</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-css3-alt"></i>
+                <h3>CSS</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-bootstrap"></i>
+                <h3>Bootstrap</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-js"></i>
+                <h3>JavaScript</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-react"></i>
+                <h3>React</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-php"></i>
+                <h3>PHP</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-database"></i>
+                <h3>MySQL</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-wordpress"></i>
+                <h3>WordPress</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fab fa-github"></i>
+                <h3>Git / GitHub</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-palette"></i>
+                <h3>Canva</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-image"></i>
+                <h3>Adobe Photoshop</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-pen-nib"></i>
+                <h3>Graphic Designing</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-file-word"></i>
+                <h3>MS Word</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-file-excel"></i>
+                <h3>MS Excel</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-file-powerpoint"></i>
+                <h3>PowerPoint</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-video"></i>
+                <h3>CapCut</h3>
+            </div>
+
+            <div class="skill-card">
+                <i class="fas fa-language"></i>
+                <h3>InPage</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SERVICES
+    ========================== -->
+
+    <section class="services" id="services">
+
+        <div class="section-title">
+
+            <span>WHAT I DO</span>
+
+            <h2>My Services</h2>
+
+            <p>
+                I can help you build a professional digital presence.
+            </p>
+
+        </div>
+
+
+        <div class="service-container">
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+
+                <h3>Website Development</h3>
+
+                <p>
+                    Modern and responsive websites using HTML, CSS,
+                    Bootstrap and JavaScript.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-mobile-screen"></i>
+                </div>
+
+                <h3>Responsive Design</h3>
+
+                <p>
+                    Websites that look beautiful on mobile,
+                    tablet and desktop devices.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-paintbrush"></i>
+                </div>
+
+                <h3>Graphic Designing</h3>
+
+                <p>
+                    Social media posts, banners, posters and
+                    creative designs.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fab fa-wordpress"></i>
+                </div>
+
+                <h3>WordPress</h3>
+
+                <p>
+                    Professional WordPress websites for
+                    businesses and organizations.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+
+                <h3>Business Websites</h3>
+
+                <p>
+                    Professional websites for small businesses,
+                    shops and companies.
+                </p>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <h3>Educational Websites</h3>
+
+                <p>
+                    Websites for academies, training centers
+                    and educational institutes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROJECTS
+    ========================== -->
+
+    <section class="projects" id="projects">
+
+        <div class="section-title">
+
+            <span>MY WORK</span>
+
+            <h2>Featured Projects</h2>
+
+            <p>
+                Some of my practice and demo projects.
+            </p>
+
+        </div>
+
+
+        <div class="project-container">
+
+
+            <!-- Project 1 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    <i class="fas fa-store"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Sidra Super Store</h3>
+
+                    <p>
+                        A modern online store website created
+                        using HTML, CSS and Bootstrap.
+                    </p>
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">Bootstrap</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Project 2 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Academy Website</h3>
+
+                    <p>
+                        A professional educational institute
+                        website for courses and classes.
+                    </p>
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Project 3 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    <i class="fas fa-building"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Construction Website</h3>
+
+                    <p>
+                        Business website concept for a construction
+                        and contracting company.
+                    </p>
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">Bootstrap</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Project 4 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    <i class="fab fa-react"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>React Website</h3>
+
+                    <p>
+                        Responsive website created while learning
+                        modern React development.
+                    </p>
+
+                    <span class="tag">React</span>
+                    <span class="tag">JavaScript</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Project 5 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Training Center Website</h3>
+
+                    <p>
+                        Professional website concept for a
+                        computer training center.
+                    </p>
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">Bootstrap</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Project 6 -->
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    <i class="fas fa-tooth"></i>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>Dental Clinic Website</h3>
+
+                    <p>
+                        Modern dental clinic website concept with
+                        services, doctors and appointment sections.
+                    </p>
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EDUCATION
+    ========================== -->
+
+    <section class="education" id="education">
+
+        <div class="section-title">
+
+            <span>MY EDUCATION</span>
+
+            <h2>Education & Training</h2>
+
+        </div>
+
+
+        <div class="timeline">
+
+            <div class="timeline-box">
+
+                <h3>Intermediate</h3>
+
+                <p>
+                    Completed Intermediate education.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-box">
+
+                <h3>ACIT & ADIT</h3>
+
+                <p>
+                    Completed professional computer courses
+                    including ACIT and ADIT.
+                </p>
+
+            </div>
+
+
+            <div class="timeline-box">
+
+                <h3>INFRA Professional Training Center</h3>
+
+                <p>
+                    Professional training in computer,
+                    web development and digital skills.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+
+            <span>GET IN TOUCH</span>
+
+            <h2>Let's Work Together</h2>
+
+            <p>
+                Have a project in mind? Let's create something amazing together.
+            </p>
+
+        </div>
+
+
+        <div class="contact-container">
+
+
+            <div class="contact-info">
+
+                <h3>Let's Talk 👋</h3>
+
+                <p>
+                    I am available for website development,
+                    design projects and business websites.
+                </p>
+
+
+                <div class="contact-detail">
+
+                    <i class="fas fa-envelope"></i>
+
+                    <span>
+                        ksrsidra@gmail.com
+                    </span>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <i class="fas fa-location-dot"></i>
+
+                    <span>
+                        Karachi, Pakistan
+                    </span>
+
+                </div>
+
+
+                <div class="contact-detail">
+
+                    <i class="fas fa-code"></i>
+
+                    <span>
+                        Web Developer
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-form">
+
+                <h3>Send Me a Message</h3>
+
+                <form onsubmit="sendMessage(event)">
+
+                    <div class="form-group">
+
+                        <input type="text"
+                            placeholder="Your Name"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <input type="email"
+                            placeholder="Your Email"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <input type="text"
+                            placeholder="Project Subject"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <textarea
+                            placeholder="Tell me about your project..."
+                            required></textarea>
+
+                    </div>
+
+
+                    <button class="btn btn-primary submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <span class="logo">
+            SIDRA<span>.</span>
+        </span>
+
+        <p>
+            Web Developer & Creative Designer
+        </p>
+
+
+        <div class="social-icons">
+
+            <a href="#" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="#" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="#" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+
+        </div>
+
+
+        <p>
+            © 2026 Sidra Kousar. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        // Mobile Menu
+
+        function toggleMenu() {
+
+            document
+                .getElementById("navLinks")
+                .classList
+                .toggle("active");
+
+        }
+
+
+        // Close mobile menu after clicking link
+
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                document
+                    .getElementById("navLinks")
+                    .classList
+                    .remove("active");
+
+            });
+
+        });
+
+
+        // Contact Form
+
+        function sendMessage(event) {
+
+            event.preventDefault();
+
+            alert(
+                "Thank you for contacting me! I will get back to you soon."
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
